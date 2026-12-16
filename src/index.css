@@ -19,9 +19,11 @@ button, select {
   cursor: pointer;
 }
 
-:focus-visible {
-  outline: 3px solid #826af6;
-  outline-offset: 3px;
+@layer base {
+  :focus-visible {
+    outline: 3px solid #826af6;
+    outline-offset: 3px;
+  }
 }
 
 ::selection {

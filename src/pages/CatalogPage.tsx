@@ -1,16 +1,16 @@
 import { useSearchParams } from 'react-router-dom'
-import type { Product, RequestStatus } from '../types'
+import type { FavoritesProps, Product, RequestStatus } from '../types'
 import ProductList from '../components/ProductList'
 import RequestState from '../components/RequestState'
 import SearchForm from '../components/SearchForm'
 import Icon from '../ui/Icon'
 
-interface CatalogPageProps {
+interface CatalogPageProps extends FavoritesProps {
   products: Product[]
   status: RequestStatus
 }
 
-export default function CatalogPage({ products, status }: CatalogPageProps) {
+export default function CatalogPage({ products, status, ...favorites }: CatalogPageProps) {
   const [params, setParams] = useSearchParams()
   const query = params.get('q') ?? ''
   const category = params.get('category') ?? ''
@@ -96,7 +96,7 @@ export default function CatalogPage({ products, status }: CatalogPageProps) {
             </label>
           </div>
           {results.length > 0 ? (
-            <ProductList products={results} />
+            <ProductList products={results} {...favorites} />
           ) : (
             <div className="flex min-h-64 flex-col items-center justify-center gap-4 rounded-2xl border border-line bg-white px-5 text-center">
               <Icon name="search" className="size-8 text-accent" />

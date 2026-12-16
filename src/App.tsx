@@ -1,11 +1,23 @@
 import { useEffect, useState } from 'react'
+import { Route, Routes } from 'react-router-dom'
 import type { Product } from './types'
 import type { ProductsResponse, RequestStatus } from './types'
 import CatalogPage from './pages/CatalogPage'
+import FavoritesPage from './pages/FavoritesPage'
+import ProductPage from './pages/ProductPage'
+import NotFoundPage from './pages/NotFoundPage'
+import Navigation from './components/Navigation'
 
 export default function App() {
   const [products, setProducts] = useState<Product[]>([])
   const [status, setStatus] = useState<RequestStatus>('loading')
+  const [favoriteIds, setFavoriteIds] = useState<number[]>([])
+
+  function toggleFavorite(id: number) {
+    setFavoriteIds((ids) =>
+      ids.includes(id) ? ids.filter((item) => item !== id) : [...ids, id],
+    )
+  }
 
   useEffect(() => {
     const controller = new AbortController()
@@ -31,9 +43,19 @@ export default function App() {
     return () => controller.abort()
   }, [])
 
+  const favorites = { favoriteIds, onToggleFavorite: toggleFavorite }
+
   return (
-    <main className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
-      <CatalogPage products={products} status={status} />
-    </main>
+    <>
+      <Navigation count={favoriteIds.length} />
+      <main className="mx-auto max-w-7xl px-4 py-7 sm:px-8 sm:py-10">
+        <Routes>
+          <Route path="/" element={<CatalogPage products={products} status={status} {...favorites} />} />
+          <Route path="/favorites" element={<FavoritesPage products={products} {...favorites} />} />
+          <Route path="/products/:id" element={<ProductPage products={products} status={status} {...favorites} />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </main>
+    </>
   )
 }

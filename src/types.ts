@@ -13,3 +13,8 @@ export interface ProductsResponse {
 }
 
 export type RequestStatus = 'loading' | 'error' | 'ready'
+
+export interface FavoritesProps {
+  favoriteIds: number[]
+  onToggleFavorite: (id: number) => void
+}
